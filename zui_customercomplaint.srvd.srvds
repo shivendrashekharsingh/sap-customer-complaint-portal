@@ -1,0 +1,4 @@
+@EndUserText.label: 'Customer Complaint Portal service'
+define service ZUI_CustomerComplaint {
+  expose ZI_CustomerComplaint as Cmp;
+}

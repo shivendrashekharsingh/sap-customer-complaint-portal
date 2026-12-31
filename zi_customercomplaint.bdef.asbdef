@@ -1,0 +1,26 @@
+managed implementation in class ZBP_CMP unique;
+strict ( 2 );
+
+define behavior for ZI_CustomerComplaint alias Cmp
+persistent table zcmp_hdr
+lock master
+etag master ChangedAt
+{
+  create;
+  update;
+  delete;
+  field ( numbering : managed, readonly ) ComplaintId;
+  field ( readonly ) Status, ChangedAt;
+  determination setInitial on modify { create; }
+  validation validateData on save { create; update; }
+  action resolve result [1] $self;
+  mapping for zcmp_hdr {
+    ComplaintId = id;
+    Subject = subject;
+    FileName = file_name;
+    MimeType = mime_type;
+    Attachment = attachment;
+    Status = status;
+    ChangedAt = changed_at;
+  }
+}

@@ -1,0 +1,14 @@
+@EndUserText.label : 'Portfolio Customer Complaint Portal'
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zcmp_hdr {
+  key client : abap.clnt not null;
+  key id : abap.raw(16) not null;
+  subject : abap.char(80);
+  file_name : abap.char(128);
+  mime_type : abap.char(128);
+  attachment : abap.rawstring(0);
+  status : abap.char(1);
+  changed_at : abap.dec(21,7);
+}
